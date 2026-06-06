@@ -1,0 +1,513 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工具导航 · 国内外热门 AI 全景图</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg-start:#080818;
+  --bg-end:#12082e;
+  --surface:rgba(255,255,255,.04);
+  --surface-hover:rgba(255,255,255,.08);
+  --border:rgba(255,255,255,.08);
+  --border-hover:rgba(255,255,255,.15);
+  --text:#f1f5f9;
+  --text-sec:rgba(255,255,255,.55);
+  --text-ter:rgba(255,255,255,.35);
+  --accent1:#8b5cf6;
+  --accent2:#06b6d4;
+  --accent3:#f472b6;
+  --radius:14px;
+  --radius-sm:8px;
+  --font:'Inter','Noto Sans SC',system-ui,-apple-system,sans-serif
+}
+body{font-family:var(--font);background:linear-gradient(135deg,var(--bg-start),var(--bg-end));color:var(--text);min-height:100vh;overflow-x:hidden}
+::selection{background:rgba(139,92,246,.4);color:#fff}
+
+/* ── Hero ── */
+.hero{
+  position:relative;overflow:hidden;padding:56px 24px 72px;text-align:center;
+  background:linear-gradient(135deg,#0d0d2b 0%,#1a0a3e 40%,#0d1f3c 70%,#0a0a1a 100%);
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 600px 400px at 20% 60%,rgba(139,92,246,.15) 0,transparent 70%),
+    radial-gradient(ellipse 500px 300px at 80% 40%,rgba(6,182,212,.1) 0,transparent 70%),
+    radial-gradient(ellipse 300px 300px at 50% 80%,rgba(244,114,182,.08) 0,transparent 70%);
+  pointer-events:none;
+}
+.hero-inner{position:relative;max-width:720px;margin:0 auto}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 14px;border-radius:20px;
+  background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.25);
+  font-size:.78rem;color:rgba(255,255,255,.7);letter-spacing:.3px;margin-bottom:20px;
+}
+.hero-badge span{display:inline-block;width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse-dot 2s infinite}
+@keyframes pulse-dot{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{
+  font-size:clamp(1.8rem,5vw,3rem);font-weight:800;line-height:1.2;
+  background:linear-gradient(135deg,#e2d7fc 0%,#a78bfa 30%,#67e8f9 70%,#f9a8d4 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  letter-spacing:-.02em;
+}
+.hero p{font-size:clamp(.9rem,2vw,1.05rem);color:var(--text-sec);margin-top:12px;line-height:1.6;max-width:580px;margin-left:auto;margin-right:auto}
+.hero-stats{display:flex;justify-content:center;gap:32px;margin-top:28px;flex-wrap:wrap}
+.stat-item{text-align:center}
+.stat-num{font-size:1.5rem;font-weight:700;background:linear-gradient(135deg,#a78bfa,#67e8f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{font-size:.78rem;color:var(--text-ter);margin-top:2px}
+
+/* ── Controls ── */
+.controls-wrap{
+  position:sticky;top:0;z-index:100;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(8,8,24,.75);
+  border-bottom:1px solid var(--border);
+  padding:14px 24px;
+}
+.controls-inner{max-width:1200px;margin:0 auto;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.search-wrap{flex:1;min-width:200px;position:relative}
+.search-wrap input{
+  width:100%;padding:10px 16px 10px 40px;
+  border:1px solid var(--border);border-radius:var(--radius-sm);
+  font-size:.875rem;font-family:var(--font);
+  background:var(--surface);color:var(--text);outline:none;
+  transition:border-color .2s,background .2s;
+}
+.search-wrap input::placeholder{color:var(--text-ter)}
+.search-wrap input:focus{border-color:var(--accent1);background:rgba(139,92,246,.06);box-shadow:0 0 0 3px rgba(139,92,246,.12)}
+.search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-ter);pointer-events:none;width:16px;height:16px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filter-btn{
+  padding:6px 14px;border:1px solid var(--border);border-radius:20px;
+  background:transparent;color:var(--text-sec);cursor:pointer;
+  font-size:.8rem;font-family:var(--font);transition:all .25s;white-space:nowrap;
+}
+.filter-btn:hover{background:var(--surface-hover);color:var(--text)}
+.filter-btn.active{background:linear-gradient(135deg,rgba(139,92,246,.3),rgba(6,182,212,.2));border-color:var(--accent1);color:#fff}
+
+/* ── Grid ── */
+.container{max-width:1200px;margin:0 auto;padding:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+
+.card-link{
+  display:flex;flex-direction:column;gap:10px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  text-decoration:none;color:inherit;cursor:pointer;
+  transition:transform .2s,box-shadow .3s,border-color .25s,background .2s;
+  position:relative;overflow:hidden;
+}
+.card-link::before{
+  content:'';position:absolute;inset:-1px;border-radius:var(--radius);
+  background:linear-gradient(135deg,var(--accent1),var(--accent2));
+  opacity:0;transition:opacity .3s;z-index:-1;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  mask-composite:exclude;-webkit-mask-composite:exclude;
+  padding:1px;
+}
+.card-link:hover{transform:translateY(-3px);border-color:transparent;background:var(--surface-hover)}
+.card-link:hover::before{opacity:.6}
+
+.card-head{display:flex;align-items:center;gap:12px}
+.card-avatar{
+  width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:700;flex-shrink:0;
+}
+.card-name{font-size:1.02rem;font-weight:600;line-height:1.3}
+.card-desc{font-size:.82rem;color:var(--text-sec);line-height:1.55;flex:1}
+.card-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+
+.tag{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 8px;border-radius:4px;font-size:.7rem;font-weight:500;letter-spacing:.2px;
+}
+.tag-chat{background:rgba(139,92,246,.18);color:#a78bfa}
+.tag-search{background:rgba(6,182,212,.15);color:#67e8f9}
+.tag-image{background:rgba(244,114,182,.15);color:#f9a8d4}
+.tag-video{background:rgba(168,85,247,.15);color:#c084fc}
+.tag-code{background:rgba(34,197,94,.12);color:#86efac}
+.tag-agent{background:rgba(251,146,60,.14);color:#fdba74}
+.tag-productivity{background:rgba(56,189,248,.14);color:#7dd3fc}
+.tag-audio{background:rgba(251,191,36,.13);color:#fde68a}
+.tag-design{background:rgba(236,72,153,.13);color:#f9a8d4}
+.tag-international{background:rgba(255,255,255,.08);color:var(--text-sec)}
+.tag-domestic{background:rgba(239,68,68,.08);color:#fca5a5}
+
+.card-origin{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:.7rem;font-weight:500;padding:1px 6px;border-radius:3px;margin-left:auto;
+}
+.origin-intl{background:rgba(59,130,246,.12);color:#93c5fd}
+.origin-cn{background:rgba(239,68,68,.1);color:#fca5a5}
+
+.card-link:hover .card-arrow{opacity:1;transform:translateX(0)}
+.card-arrow{
+  opacity:0;transition:all .25s;transform:translateX(-4px);margin-left:auto;
+  color:var(--accent2);
+}
+
+/* ── Empty state ── */
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-ter);grid-column:1/-1}
+.empty-state svg{width:48px;height:48px;opacity:.4;margin-bottom:12px}
+.empty-state p{font-size:.95rem}
+
+/* ── Footer ── */
+footer{
+  text-align:center;padding:32px 24px;border-top:1px solid var(--border);
+  color:var(--text-ter);font-size:.8rem;margin-top:16px;
+}
+footer a{color:var(--accent1);text-decoration:none}
+footer a:hover{color:var(--accent2)}
+
+/* ── Back to top ── */
+.back-top{
+  position:fixed;bottom:24px;right:24px;z-index:99;
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(139,92,246,.8),rgba(6,182,212,.7));
+  border:none;color:#fff;cursor:pointer;font-size:1.1rem;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(16px);transition:all .3s;
+  backdrop-filter:blur(8px);pointer-events:none;
+}
+.back-top.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.back-top:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(139,92,246,.4)}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .hero{padding:40px 16px 48px}
+  .hero-stats{gap:20px}
+  .controls-wrap{padding:10px 16px}
+  .controls-inner{flex-direction:column}
+  .search-wrap{width:100%}
+  .filters{width:100%;overflow-x:auto;padding-bottom:4px;flex-wrap:nowrap;-webkit-overflow-scrolling:touch}
+  .filters::-webkit-scrollbar{display:none}
+  .container{padding:16px}
+  .grid{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:480px){
+  .hero h1{font-size:1.5rem}
+  .card-link{padding:16px}
+}
+
+/* ── Animations ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.card-link{animation:fadeUp .35s ease both}
+.card-link:nth-child(1){animation-delay:.02s}
+.card-link:nth-child(2){animation-delay:.04s}
+.card-link:nth-child(3){animation-delay:.06s}
+.card-link:nth-child(4){animation-delay:.08s}
+.card-link:nth-child(5){animation-delay:.1s}
+.card-link:nth-child(6){animation-delay:.12s}
+.card-link:nth-child(7){animation-delay:.14s}
+.card-link:nth-child(8){animation-delay:.16s}
+.card-link:nth-child(9){animation-delay:.18s}
+.card-link:nth-child(10){animation-delay:.2s}
+.card-link:nth-child(n+11){animation-delay:.22s}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.25)}
+
+/* ── Subtle grid background ── */
+.bg-grid{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+
+/* ── Loading shimmer ── */
+.loading-shimmer{text-align:center;padding:60px;color:var(--text-ter);grid-column:1/-1}
+.loading-shimmer::after{content:'● ● ●';animation:shimmer 1.4s infinite;letter-spacing:4px;font-size:1.2rem}
+@keyframes shimmer{0%,100%{opacity:.3}50%{opacity:1}}
+</style>
+</head>
+<body>
+<div class="bg-grid"></div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><span></span> 持续更新 · 收录热门 AI 工具</div>
+    <h1>AI 工具全景图</h1>
+    <p>国内外热门 AI 工具、智能体平台、开发框架一站式汇总 — 从对话聊天到代码生成，从图像创作到视频合成，发现最适合你的 AI 伙伴</p>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num" id="statTools">0</div><div class="stat-label">收录工具</div></div>
+      <div class="stat-item"><div class="stat-num" id="statCats">0</div><div class="stat-label">工具类别</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Controls -->
+<div class="controls-wrap" id="controlsWrap">
+  <div class="controls-inner">
+    <div class="search-wrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="search" placeholder="搜索工具名称、描述…" autocomplete="off">
+    </div>
+    <div class="filters" id="filters"></div>
+  </div>
+</div>
+
+<!-- Grid -->
+<div class="container">
+  <div class="grid" id="grid">
+    <div class="loading-shimmer"></div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>AI 工具导航 · <span id="footerCount"></span> · 数据持续更新中</p>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="回到顶部">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m18 15-6-6-6 6"/></svg>
+</button>
+
+<script>
+const TOOLS = [
+  // ── 对话聊天 ──
+  {n:'ChatGPT',d:'OpenAI 旗舰对话式 AI，GPT-4o 多模态模型支持文本、图像、语音交互及实时搜索。',c:'chat',o:'intl',u:'https://chat.openai.com'},
+  {n:'Claude',d:'Anthropic 出品，以安全、长上下文窗口和深度推理见长，支持 Artifacts 实时预览。',c:'chat',o:'intl',u:'https://claude.ai'},
+  {n:'Gemini',d:'Google 多模态 AI，原生支持图像、音频、视频理解和 Google 生态深度整合。',c:'chat',o:'intl',u:'https://gemini.google.com'},
+  {n:'DeepSeek',d:'深度求索出品，开源 MoE 大模型，推理能力出色，支持超长上下文和联网搜索。',c:'chat',o:'domestic',u:'https://chat.deepseek.com'},
+  {n:'Kimi',d:'月之暗面出品，以超长上下文处理著称，支持联网搜索、文件分析和内容总结。',c:'chat',o:'domestic',u:'https://kimi.moonshot.cn'},
+  {n:'豆包',d:'字节跳动出品，多模态对话助手，集成搜索、阅读、创作等丰富能力，生态完善。',c:'chat',o:'domestic',u:'https://www.doubao.com'},
+  {n:'通义千问',d:'阿里云出品的大语言模型，支持文本生成、代码编写、翻译及企业级应用部署。',c:'chat',o:'domestic',u:'https://tongyi.aliyun.com'},
+  {n:'文心一言',d:'百度出品，基于文心大模型，支持对话、创作、翻译、代码生成等综合能力。',c:'chat',o:'domestic',u:'https://yiyan.baidu.com'},
+  {n:'智谱清言',d:'智谱 AI 基于 GLM 大模型，开源友好，支持多轮对话、知识问答和智能体编排。',c:'chat',o:'domestic',u:'https://chatglm.cn'},
+  {n:'讯飞星火',d:'科大讯飞出品，支持文本生成、语音交互、多模态理解，教育医疗场景深耕。',c:'chat',o:'domestic',u:'https://xinghuo.xfyun.cn'},
+  {n:'Grok',d:'xAI 出品，实时数据接入 X 平台，以幽默风格和实时信息分析为特色。',c:'chat',o:'intl',u:'https://grok.com'},
+  {n:'Mistral',d:'法国 AI 公司开源大模型，高效推理，Le Chat 提供免费对话及多模型切换。',c:'chat',o:'intl',u:'https://chat.mistral.ai'},
+  {n:'Poe',d:'Quora 推出的 AI 平台，聚合多种大模型，支持自定义 bot 和一次性对话。',c:'chat',o:'intl',u:'https://poe.com'},
+
+  // ── AI 搜索 ──
+  {n:'Perplexity',d:'AI 搜索引擎典范，实时检索网络并附来源，支持深度研究和专业模式。',c:'search',o:'intl',u:'https://www.perplexity.ai'},
+  {n:'秘塔 AI 搜索',d:'国产 AI 搜索引擎，结构化呈现搜索结果，支持学术文库等垂直搜索场景。',c:'search',o:'domestic',u:'https://metaso.cn'},
+  {n:'天工 AI',d:'昆仑万维出品，AI 搜索引擎 + 对话助手，支持超长文本理解和多轮深度搜索。',c:'search',o:'domestic',u:'https://www.tiangong.cn'},
+  {n:'纳米搜索',d:'360 推出的 AI 搜索产品，侧重中文搜索精度和结果可信度，支持多模态输入。',c:'search',o:'domestic',u:'https://www.n.cn'},
+  {n:'You.com',d:'AI 搜索引擎，提供聊天、搜索、代码、写作等多种 AI 模式，注重隐私保护。',c:'search',o:'intl',u:'https://you.com'},
+  {n:'Phind',d:'面向开发者的 AI 搜索引擎，深度理解技术问题并提供精准答案和代码示例。',c:'search',o:'intl',u:'https://www.phind.com'},
+
+  // ── 图像生成 ──
+  {n:'Midjourney',d:'顶级 AI 图像生成工具，以艺术风格、细节表现和社区共创闻名，需 Discord 使用。',c:'image',o:'intl',u:'https://www.midjourney.com'},
+  {n:'DALL·E 3',d:'OpenAI 图像生成模型，与 ChatGPT 深度集成，自然语言描述即可生成高质量图像。',c:'image',o:'intl',u:'https://openai.com/dall-e-3'},
+  {n:'Stable Diffusion',d:'开源图像生成模型，社区生态丰富，支持本地部署、LoRA 训练和 ControlNet 控制。',c:'image',o:'intl',u:'https://stability.ai'},
+  {n:'Adobe Firefly',d:'Adobe 出品，与 Photoshop/Illustrator 深度整合，提供商用安全的 AI 图像生成。',c:'image',o:'intl',u:'https://firefly.adobe.com'},
+  {n:'Leonardo AI',d:'游戏资产和概念设计专用 AI，提供丰富模型和训练功能，社区活跃。',c:'image',o:'intl',u:'https://leonardo.ai'},
+  {n:'Flux',d:'Black Forest Labs 出品的高质量图像生成模型，文本渲染和细节表现优秀。',c:'image',o:'intl',u:'https://flux.ai'},
+  {n:'Ideogram',d:'以精准文字渲染著称的 AI 图像工具，支持 Logo 设计和多轮编辑优化。',c:'image',o:'intl',u:'https://ideogram.ai'},
+  {n:'Recraft',d:'矢量图和品牌设计专用 AI，支持 SVG 导出、风格一致性和专业级设计输出。',c:'image',o:'intl',u:'https://www.recraft.ai'},
+  {n:'通义万相',d:'阿里云出品，支持文本生成图像、图像风格迁移和视频生成等多模态创作。',c:'image',o:'domestic',u:'https://tongyi.aliyun.com/wanxiang'},
+  {n:'文心一格',d:'百度基于文心大模型的 AI 绘画工具，支持中文提示词和国风绘画。',c:'image',o:'domestic',u:'https://yige.baidu.com'},
+  {n:'即梦 AI',d:'字节跳动出品，AI 图像与视频创作平台，中文友好，支持文生图/图生视频。',c:'image',o:'domestic',u:'https://jimin.bytedance.com'},
+  {n:'ComfyUI',d:'基于节点的 Stable Diffusion 工作流编辑器，灵活强大，社区贡献丰富。',c:'image',o:'intl',u:'https://www.comfy.org'},
+
+  // ── 视频生成 ──
+  {n:'Sora',d:'OpenAI 推出的文生视频模型，能生成长达 60 秒的高质量视频，物理世界模拟出色。',c:'video',o:'intl',u:'https://sora.com'},
+  {n:'Runway Gen-3',d:'专业级 AI 视频生成与编辑平台，支持文生视频、图生视频和视频修复增强。',c:'video',o:'intl',u:'https://runwayml.com'},
+  {n:'Pika',d:'易用的 AI 视频生成平台，支持文生视频、图生视频和多种视频风格转换。',c:'video',o:'intl',u:'https://pika.art'},
+  {n:'可灵 Kling',d:'快手出品，高品质 AI 视频生成，支持文生视频和图生视频，物理模拟真实。',c:'video',o:'domestic',u:'https://kling.kuaishou.com'},
+  {n:'Vidu',d:'生数科技出品，国产 AI 视频生成，支持文生视频和图生视频，风格多样。',c:'video',o:'domestic',u:'https://www.vidu.studio'},
+  {n:'Luma Dream Machine',d:'Luma AI 出品，快速生成高质量视频，支持相机控制和角色一致性。',c:'video',o:'intl',u:'https://lumalabs.ai'},
+  {n:'Haiper',d:'AI 视频生成平台，易用免费，支持文生视频和视频风格化编辑。',c:'video',o:'intl',u:'https://haiper.ai'},
+  {n:'MiniMax 视频',d:'MiniMax 出品，高清晰度文生视频和图生视频，语义理解和运动流畅度出色。',c:'video',o:'domestic',u:'https://www.minimax.io'},
+
+  // ── 编程 / 代码 ──
+  {n:'GitHub Copilot',d:'全球最流行的 AI 编程助手，深度集成 VS Code/JetBrains，支持实时代码补全和聊天。',c:'code',o:'intl',u:'https://github.com/features/copilot'},
+  {n:'Cursor',d:'AI Native IDE，内置 Chat 和 Composer，支持多文件编辑和上下文感知重构。',c:'code',o:'intl',u:'https://www.cursor.com'},
+  {n:'Windsurf',d:'Codeium 出品的 AI IDE，首创 Cascade 流式 Agent 交互模式，深度代码理解。',c:'code',o:'intl',u:'https://codeium.com/windsurf'},
+  {n:'Claude Code',d:'Anthropic 出品的终端 AI 编程代理，自主编码、调试和 Git 操作，深度推理。',c:'code',o:'intl',u:'https://claude.ai'},
+  {n:'Codex CLI',d:'OpenAI 开源的终端 AI 编程代理，支持沙箱执行和多模型切换，灵活强大。',c:'code',o:'intl',u:'https://github.com/openai/codex'},
+  {n:'Replit Agent',d:'在线 IDE 内置 AI Agent，描述需求即可生成并部署完整应用，零配置启动。',c:'code',o:'intl',u:'https://replit.com'},
+  {n:'Bolt.new',d:'StackBlitz 出品，浏览器内描述需求即可生成并预览全栈应用，所见即所得。',c:'code',o:'intl',u:'https://bolt.new'},
+  {n:'v0',d:'Vercel 前端 AI 生成工具，描述 UI 即可生成 React/Next.js 组件代码。',c:'code',o:'intl',u:'https://v0.dev'},
+  {n:'Lovable',d:'AI 全栈应用构建器，自然语言描述即可生成完整 Web 应用并托管，无需编码。',c:'code',o:'intl',u:'https://lovable.dev'},
+  {n:'Aider',d:'终端 AI 编程助手，支持多模型对话、自动 Git 提交和代码重构，开源免费。',c:'code',o:'intl',u:'https://aider.chat'},
+  {n:'通义灵码',d:'阿里云 AI 编程助手，支持代码补全、单元测试、代码审查，中文场景友好。',c:'code',o:'domestic',u:'https://tongyi.aliyun.com/lingma'},
+  {n:'CodeGeeX',d:'智谱 AI 开源编程助手，支持多种 IDE 和语言，代码补全和生成能力优秀。',c:'code',o:'domestic',u:'https://codegeex.cn'},
+  {n:'MarsCode',d:'字节跳动出品云端 AI IDE + 编程助手，支持代码补全、解释、重构和 Bug 检测。',c:'code',o:'domestic',u:'https://www.marscode.cn'},
+  {n:'Trae',d:'字节跳动推出的 AI Native IDE，深度集成豆包模型，支持自适应语义编程。',c:'code',o:'domestic',u:'https://www.trae.ai'},
+
+  // ── AI Agent ──
+  {n:'OpenAI Agents SDK',d:'OpenAI 官方 AI 代理开发框架，支持多代理协作、MCP 集成和安全护栏。',c:'agent',o:'intl',u:'https://openai.com'},
+  {n:'Anthropic MCP',d:'Model Context Protocol 开放标准，统一 AI 与外部工具/数据源的连接方式。',c:'agent',o:'intl',u:'https://anthropic.com'},
+  {n:'Coze 扣子',d:'字节跳动出品 AI Bot 构建平台，无代码编排、插件生态，支持发布到多平台。',c:'agent',o:'domestic',u:'https://www.coze.com'},
+  {n:'Dify',d:'开源 LLM 应用开发平台，可视化编排 RAG、Agent 和工作流，支持私有部署。',c:'agent',o:'domestic',u:'https://dify.ai'},
+  {n:'百度智能体',d:'百度智能体平台，支持零代码构建 AI Agent，集成文心大模型和百度生态服务。',c:'agent',o:'domestic',u:'https://agents.baidu.com'},
+  {n:'阿里百炼',d:'阿里云大模型服务平台，提供模型调用、RAG、Agent 构建和企业级部署能力。',c:'agent',o:'domestic',u:'https://bailian.aliyun.com'},
+  {n:'腾讯元器',d:'腾讯智能体平台，支持创建和发布 AI 助手，集成微信生态和腾讯云服务。',c:'agent',o:'domestic',u:'https://yuanqi.tencent.com'},
+  {n:'AutoGPT',d:'开创性自主 AI 代理项目，可设定目标自主执行多步任务，开源社区活跃。',c:'agent',o:'intl',u:'https://agpt.co'},
+  {n:'CrewAI',d:'多 AI 代理协作框架，支持定义角色、任务和流程，编排代理团队协同工作。',c:'agent',o:'intl',u:'https://www.crewai.com'},
+  {n:'LangChain',d:'最流行的 LLM 应用开发框架，提供链、代理、RAG 等抽象，生态丰富。',c:'agent',o:'intl',u:'https://www.langchain.com'},
+  {n:'Botpress',d:'开源对话 AI 平台，可视化构建聊天机器人和 Agent，支持多渠道部署。',c:'agent',o:'intl',u:'https://botpress.com'},
+  {n:'Voiceflow',d:'对话式 AI Agent 设计平台，拖拽式编辑器，支持语音和文本聊天机器人构建。',c:'agent',o:'intl',u:'https://www.voiceflow.com'},
+
+  // ── 办公效率 ──
+  {n:'Notion AI',d:'Notion 内置 AI 助手，支持写作辅助、内容总结、知识库问答和自动填充。',c:'productivity',o:'intl',u:'https://www.notion.so'},
+  {n:'Gamma',d:'AI 演示文稿工具，输入主题即可生成精美 PPT，支持文档和网页内容转幻灯片。',c:'productivity',o:'intl',u:'https://gamma.app'},
+  {n:'Beautiful.ai',d:'AI 智能排版的演示工具，自动调整布局和设计，专注于专业美观的幻灯片。',c:'productivity',o:'intl',u:'https://www.beautiful.ai'},
+  {n:'WPS AI',d:'WPS Office 内置 AI 助手，支持文档生成、PPT 制作、表格分析和 PDF 总结。',c:'productivity',o:'domestic',u:'https://www.wps.cn'},
+  {n:'钉钉 AI',d:'钉钉内置 AI 助力和智能应用，支持会议纪要、文档协作和工作流自动化。',c:'productivity',o:'domestic',u:'https://www.dingtalk.com'},
+  {n:'飞书智能伙伴',d:'飞书内置 AI 助手，支持会议总结、文档协作、知识库问答和自动化流程。',c:'productivity',o:'domestic',u:'https://www.feishu.cn'},
+  {n:'讯飞听见',d:'科大讯飞 AI 语音转文字和翻译平台，支持会议记录、字幕生成和多语种翻译。',c:'productivity',o:'domestic',u:'https://www.iflyrec.com'},
+  {n:'通义效率',d:'阿里云 AI 办公助手，支持文档总结、会议纪要、PPT 生成和数据分析。',c:'productivity',o:'domestic',u:'https://tongyi.aliyun.com/efficiency'},
+
+  // ── 音乐 / 音频 ──
+  {n:'Suno',d:'顶尖 AI 音乐生成平台，文本描述即可生成带人声和歌词的完整歌曲，风格多样。',c:'audio',o:'intl',u:'https://suno.ai'},
+  {n:'Udio',d:'AI 音乐生成，高质量音频输出，支持多种音乐风格和歌词创作，音质出色。',c:'audio',o:'intl',u:'https://www.udio.com'},
+  {n:'ElevenLabs',d:'最先进的 AI 语音合成平台，支持语音克隆、多语种朗读和情感表达。',c:'audio',o:'intl',u:'https://elevenlabs.io'},
+  {n:'讯飞智作',d:'科大讯飞 AI 语音合成平台，海量音色，支持多语种多风格的语音内容制作。',c:'audio',o:'domestic',u:'https://www.iflyrec.com'},
+  {n:'天工音乐',d:'昆仑万维出品 AI 音乐生成，中文歌曲生成能力突出，支持歌词和曲风控制。',c:'audio',o:'domestic',u:'https://www.tiangong.cn'},
+
+  // ── 设计 ──
+  {n:'Figma AI',d:'Figma 内嵌 AI 功能，支持设计生成、图层命名、原型制作和设计资产搜索。',c:'design',o:'intl',u:'https://www.figma.com'},
+  {n:'Canva AI',d:'Canva 内置 Magic Studio，支持 AI 生成设计、图片编辑、背景移除和一键排版。',c:'design',o:'intl',u:'https://www.canva.com'},
+  {n:'Galileo AI',d:'AI UI 设计工具，描述界面需求即可生成高保真 Figma 设计稿，效率极高。',c:'design',o:'intl',u:'https://www.usegalileo.ai'},
+  {n:'Visily',d:'AI 驱动的 UI 设计工具，支持截图转设计稿、智能组件识别和协作编辑。',c:'design',o:'intl',u:'https://www.visily.ai'},
+  {n:'Uizard',d:'AI 快速原型工具，支持手绘草图转数字线框图、截图转设计和主题定制。',c:'design',o:'intl',u:'https://uizard.io'},
+];
+
+// ── Category config ──
+const CATS = [
+  {id:'all',label:'全部'},
+  {id:'chat',label:'对话聊天'},
+  {id:'search',label:'AI 搜索'},
+  {id:'image',label:'图像生成'},
+  {id:'video',label:'视频生成'},
+  {id:'code',label:'编程代码'},
+  {id:'agent',label:'Agent 平台'},
+  {id:'productivity',label:'办公效率'},
+  {id:'audio',label:'音频音乐'},
+  {id:'design',label:'设计创意'},
+];
+
+const TAG_CLASSES = {
+  chat:'tag-chat', search:'tag-search', image:'tag-image',
+  video:'tag-video', code:'tag-code', agent:'tag-agent',
+  productivity:'tag-productivity', audio:'tag-audio', design:'tag-design'
+};
+const TAG_LABELS = {
+  chat:'对话', search:'搜索', image:'图像',
+  video:'视频', code:'编程', agent:'Agent',
+  productivity:'办公', audio:'音频', design:'设计'
+};
+
+const AVATAR_COLORS = {
+  chat:['#7c3aed','#a78bfa'],
+  search:['#0891b2','#67e8f9'],
+  image:['#db2777','#f9a8d4'],
+  video:['#7e22ce','#c084fc'],
+  code:['#16a34a','#86efac'],
+  agent:['#ea580c','#fdba74'],
+  productivity:['#0284c7','#7dd3fc'],
+  audio:['#d97706','#fde68a'],
+  design:['#e11d48','#f9a8d4'],
+};
+
+const ORIGIN_LABELS = {intl:'海外',domestic:'国内'};
+
+// ── Render ──
+function render(list){
+  const grid = document.getElementById('grid');
+  if(!list.length){
+    grid.innerHTML = '<div class="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><p>未找到匹配的工具，试试其他关键词吧</p></div>';
+    document.getElementById('countBadge').textContent = '0 个工具';
+    return;
+  }
+  let html = '';
+  for(let i=0;i<list.length;i++){
+    const t = list[i];
+    const colors = AVATAR_COLORS[t.c] || ['#6366f1','#a5b4fc'];
+    const initial = t.n.charAt(0);
+    html += '<a class="card-link" href="'+t.u+'" target="_blank" rel="noopener">';
+    html += '<div class="card-head">';
+    html += '<div class="card-avatar" style="background:linear-gradient(135deg,'+colors[0]+','+colors[1]+')">'+initial+'</div>';
+    html += '<div class="card-name">'+t.n+'</div>';
+    html += '<span class="card-origin origin-'+t.o+'">'+ORIGIN_LABELS[t.o]+'</span>';
+    html += '</div>';
+    html += '<div class="card-desc">'+t.d+'</div>';
+    html += '<div class="card-tags">';
+    html += '<span class="tag '+TAG_CLASSES[t.c]+'">'+TAG_LABELS[t.c]+'</span>';
+    html += '</div>';
+    html += '</a>';
+  }
+  grid.innerHTML = html;
+  document.getElementById('statTools').textContent = list.length;
+}
+
+// ── Filter + Search ──
+function filterAndSearch(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const active = document.querySelector('.filter-btn.active');
+  const cat = active ? active.dataset.filter : 'all';
+  let filtered = [];
+  for(let i=0;i<TOOLS.length;i++){
+    const t = TOOLS[i];
+    if(cat!=='all' && t.c!==cat) continue;
+    if(q && t.n.toLowerCase().indexOf(q)===-1 && t.d.toLowerCase().indexOf(q)===-1) continue;
+    filtered.push(t);
+  }
+  render(filtered);
+  document.getElementById('footerCount').textContent = '共收录 '+filtered.length+' 个工具';
+}
+
+// ── Build filter buttons ──
+function buildFilters(){
+  const container = document.getElementById('filters');
+  let html = '';
+  for(let i=0;i<CATS.length;i++){
+    const c = CATS[i];
+    const active = c.id==='all' ? ' active' : '';
+    html += '<button class="filter-btn'+active+'" data-filter="'+c.id+'">'+c.label+'</button>';
+  }
+  container.innerHTML = html;
+  container.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      container.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      filterAndSearch();
+    });
+  });
+}
+
+// ── Back to top ──
+const backTop = document.getElementById('backTop');
+window.addEventListener('scroll',function(){
+  if(window.scrollY > 400){
+    backTop.classList.add('visible');
+  } else {
+    backTop.classList.remove('visible');
+  }
+});
+backTop.addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+// ── Init stats ──
+document.getElementById('statCats').textContent = CATS.length-1;
+
+// ── Init ──
+buildFilters();
+filterAndSearch();
+
+// ── Debounced search ──
+let st;
+document.getElementById('search').addEventListener('input',function(){
+  clearTimeout(st);
+  st = setTimeout(filterAndSearch,120);
+});
+</script>
+</body>
+</html>
